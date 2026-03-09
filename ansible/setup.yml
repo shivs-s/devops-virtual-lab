@@ -1,0 +1,16 @@
+- name: Configure Server
+  hosts: servers
+  become: yes
+  gather_facts: no
+
+  tasks:
+    - name: Install Docker
+      package:
+        name: docker
+        state: present
+
+    - name: Start Docker
+      service:
+        name: docker
+        state: started
+        enabled: yes
