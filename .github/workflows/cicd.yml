@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -16,7 +16,5 @@ jobs:
     - name: Build Docker Image
       run: docker build -t devops-lab-app ./app
 
-    - name: Deploy to Kubernetes
-      run: |
-        kubectl apply -f k8s/deployment.yml
-        kubectl apply -f k8s/service.yml
+    - name: Pipeline Success
+      run: echo "Docker build successful. Deployment handled locally with Kubernetes."
